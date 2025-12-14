@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: Silver
+    database: MARKETING          # اكتبي هنا اسم الـ database اللي فعلاً فيه الـ schema
+    schema: SILVER               # اكتبي هنا اسم الـ schema اللي فيه الجدول
+    tables:
+      - name: silver_customers_cleaned
+      - name: silver_geo_location_cleaned
+      - name: silver_order_items_cleaned
+      - name: silver_order_payments_cleaned
+      - name: silver_order_review_ratings_cleaned
+      - name: silver_orders_cleaned
+      - name: silver_products_cleaned
+      - name: silver_sellers_cleaned
