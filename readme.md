@@ -1,108 +1,196 @@
-# Data Warehouse (DWH) Project
 
-## 📌 Overview
-This project demonstrates a **Data Warehouse (DWH)** implementation with analysis and visualization using **Power BI**. The goal is to design a clean analytical model, apply transformations, and present insights through dashboards.
+🚀 Enterprise Data Warehouse – E-commerce Analytics
 
-The repository contains the Power BI report file along with documentation explaining the project structure, data flow, and usage.
+Snowflake | dbt | Power BI
 
----
+This project demonstrates an end-to-end Enterprise Data Warehouse (DWH) implementation using the Modern Data Stack.
+The solution analyzes Brazilian e-commerce sales data to deliver clean, business-ready analytics and interactive dashboards.
 
-## 🏗️ Project Structure
-```
-DWH-Project/
+Snowflake was used as the cloud data warehouse during development and modeling.
+
+
+The project follows the Medallion Architecture (Bronze, Silver, Gold) and focuses on data quality, scalability, and analytical usability.
+
+🏗️ Architecture Overview
+
+Data Flow:
+
+Raw E-commerce Data
+→ Snowflake (Bronze Layer)
+→ dbt Transformations (Silver & Gold)
+→ Power BI Dashboards
+
+Tools Used:
+
+Snowflake for scalable cloud data storage
+
+dbt for transformations, modeling, and testing
+
+Power BI for reporting and visualization
+
+📁 Project Structure
+Enterprise-DWH-Project/
 │
-├── powerbi/
-│   └── DWH project.pbix
+├── models/                 # dbt models
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
 │
-├── docs/
-│   ├── architecture.png
-│   └── data_model.png
+├── tests/                  # dbt data quality tests
+├── seeds/                  # Static reference data
+├── snapshots/              # Slowly changing dimensions
+├── macros/                 # dbt reusable logic
 │
-├── README.md
+├── Power bi/
+│   └── final DWH project.pbix
+│
+├── Images/                 # Architecture & data model diagrams
+├── dbt_project.yml
+├── readme.md
 └── .gitignore
-```
 
-### 📂 Folder Details
-- **powerbi/**  
-  Contains the Power BI report file (.pbix).
+🧠 Data Warehouse Design
+Source Tables (Bronze Layer)
 
-- **docs/**  
-  Contains diagrams such as architecture and data model (optional but recommended).
+Customers
 
-- **README.md**  
-  Project documentation.
+Sellers
 
-- **.gitignore**  
-  Excludes unnecessary system or temporary files.
+Products
 
----
+Orders
 
-## 🧠 Data Warehouse Design
-- **Schema Type:** Star Schema / Snowflake (update based on your project)
-- **Fact Table:** (e.g., Fact_Sales)
-- **Dimension Tables:**
-  - Dim_Date
-  - Dim_Customer
-  - Dim_Product
-  - Dim_Airport / Airline (if applicable)
+Order_Items
 
----
+Order_Payments
 
-## 🔄 ETL / Data Processing
-- Data cleaning and transformation done inside **Power BI (Power Query)**
-- Steps include:
-  - Handling null values
-  - Data type casting
-  - Creating calculated columns
-  - Creating measures using **DAX**
+Order_Review_Ratings
 
----
+Geo_Location
 
-## 📊 Dashboards & Insights
-The Power BI dashboard includes:
-- KPIs (Total Sales, Flights Count, Revenue, etc.)
-- Time-based analysis
-- Category-based analysis
-- Interactive filters and slicers
+Gold Layer (Business Models)
 
----
+Fact Table
 
-## ▶️ How to Use
-1. Clone the repository:
-```bash
-git clone https://github.com/<your-username>/DWH-Project.git
-```
+FACT_ORDERS
 
-2. Open the Power BI file:
-```
-powerbi/DWH project.pbix
-```
+Dimension Tables
 
-3. Refresh data (if data sources are available).
+DIM_CUSTOMERS
 
----
+DIM_PRODUCTS
 
-## 🛠️ Tools & Technologies
-- Power BI
-- DAX
-- Power Query
-- Data Warehousing Concepts
+DIM_SELLERS
 
----
+DIM_DATE
 
-## 🚀 Future Enhancements
-- Add automated ETL using Python / Airflow
-- Store data in a cloud DWH (Redshift / BigQuery / Snowflake)
-- Add more advanced analytics
+The Gold layer is optimized for BI consumption and performance.
 
----
+🔄 Data Transformation (dbt)
 
-## 👤 Author
-- **Name:** Your Name Here
-- **GitHub:** https://github.com/<your-username>
+All transformations are implemented using dbt on Snowflake.
 
----
+Silver Layer (Data Cleaning)
 
-## ⭐ Notes
-If you find this project useful, please give it a star ⭐ on GitHub.
+Handle NULL values
 
+Standardize text (UPPER / TRIM)
+
+Validate data ranges (dates, prices, ratings)
+
+Remove duplicates
+
+Filter invalid records
+
+Example: GEO_LOCATION
+
+Before: 19,015 records
+
+After: 19,006 records
+
+Gold Layer (Business Logic)
+
+Star Schema modeling
+
+Business-friendly naming
+
+Metrics-ready fact and dimension tables
+
+dbt tests:
+
+Not Null
+
+Unique
+
+Relationships
+
+📊 Analytics & Visualization (Power BI)
+
+Power BI dashboards were built on top of the Gold models produced in Snowflake during development.
+
+
+Dashboards include:
+
+Sales & revenue KPIs
+
+Order trends over time
+
+Customer behavior analysis
+
+Product and seller performance
+
+Interactive filters and slicers
+
+▶️ How to Run the Project
+
+Clone the repository:
+
+git clone https://github.com/Esraa-680/Enterprise-DWH-Project.git
+
+Note: Snowflake was used during development. The warehouse is not required to review the project structure or logic.
+
+
+Run transformations:
+
+dbt run
+dbt test
+
+
+Open Power BI report:
+
+Power bi/final DWH project.pbix
+
+🛠️ Tools & Technologies
+
+Snowflake – Cloud Data Warehouse
+
+dbt – Data Transformation & Modeling
+
+Power BI – Data Visualization
+
+SQL – Analytics & Modeling
+
+Git & GitHub – Version Control
+
+🚀 Future Enhancements
+
+Automate ingestion using Airflow
+
+Incremental dbt models
+
+Data freshness monitoring
+
+Advanced analytical KPIs
+
+👤 Author
+
+Esraa Ramadan
+GitHub: https://github.com/Esraa-680
+
+⭐ Notes
+
+This project is designed as an Enterprise-level Data Warehouse and showcases best practices in modern data engineering and analytics.
+
+### ⚠️ Note on Snowflake Usage
+Snowflake was used during the development phase for data modeling and transformations.
+The project is shared for educational and portfolio purposes and does not require an active Snowflake account to review.
